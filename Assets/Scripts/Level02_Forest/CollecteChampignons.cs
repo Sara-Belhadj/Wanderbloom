@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using System;
 public class CollecteChampignons 
 {
     public int Cueillis { get; private set; }
