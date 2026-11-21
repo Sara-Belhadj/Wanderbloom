@@ -1,0 +1,51 @@
+using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
+public class Champignon : MonoBehaviour
+{
+    private bool joueuseDansLaZone;
+    private ForestManager manager;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        manager = FindFirstObjectByType<ForestManager>();
+        
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player")) joueuseDansLaZone = true;
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Player")) joueuseDansLaZone = false;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (joueuseDansLaZone && ToucheEPressee()) Cueillir();
+        
+    }
+
+    private void Cueillir()
+    {
+        if (manager != null && manager.Collecte != null && manager.Collecte.Cueillir())
+        {
+            Debug.Log($"Champignons: {manager.Collecte.Cueillis}/{manager.Collecte.Objectif}");
+            Destroy(gameObject);
+        }
+    }
+
+    private static bool ToucheEPressee()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+#else
+        return Input.GetKeyDown(KeyCode.E);
+#endif
+    }
+}

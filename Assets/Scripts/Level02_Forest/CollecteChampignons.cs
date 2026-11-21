@@ -15,7 +15,7 @@ public class CollecteChampignons
         Objectif = objectif;
     }
 
-    public bool Cueuillir()
+    public bool Cueillir()
     {
         if (NiveauReussi) return false;
         Cueillis++;
