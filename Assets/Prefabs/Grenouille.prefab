@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1825208180017070128}
   - component: {fileID: 6871481023449669342}
   - component: {fileID: 3596682498329637408}
+  - component: {fileID: 6722222872567709955}
   m_Layer: 0
   m_Name: Grenouille
   m_TagString: Untagged
@@ -102,7 +103,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 356677966698710540}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -179,3 +180,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6722222872567709955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 356677966698710540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f33a16e1fcf5b7846afa6deb091881d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Grenouille
+  vitesse: 2
+  dureeSaut: 0.4
+  dureePause: 0.8
+  distanceManger: 0.4
