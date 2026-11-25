@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 
 public class Champignon : MonoBehaviour
 {
+    [SerializeField] private AudioClip sonCueillette;
     private bool joueuseDansLaZone;
     private ForestManager manager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -35,7 +36,8 @@ public class Champignon : MonoBehaviour
     {
         if (manager != null && manager.Collecte != null && manager.Collecte.Cueillir())
         {
-            Debug.Log($"Champignons: {manager.Collecte.Cueillis}/{manager.Collecte.Objectif}");
+            if (sonCueillette != null)
+                AudioSource.PlayClipAtPoint(sonCueillette, transform.position);
             Destroy(gameObject);
         }
     }
