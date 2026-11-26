@@ -192,7 +192,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f33a16e1fcf5b7846afa6deb091881d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grenouille
-  vitesse: 2
+  vitesse: 1.2
   dureeSaut: 0.4
-  dureePause: 0.8
+  dureePause: 1.2
   distanceManger: 0.4

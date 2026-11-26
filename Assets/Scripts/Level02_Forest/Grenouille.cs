@@ -12,8 +12,10 @@ public class Grenouille : MonoBehaviour
     private Champignon cible;
     private float minuteur;
     private bool enSaut;
+    private SpriteRenderer rendu;
     void Awake()
     {
+        rendu = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
     }
 
@@ -31,6 +33,8 @@ public class Grenouille : MonoBehaviour
 
         if (enSaut)
         {
+            float dx = cible.transform.position.x - transform.position.x;
+            if (rendu != null && Mathf.Abs(dx) > 0.01f) rendu.flipX = dx > 0f;
             transform.position = Vector2.MoveTowards(
                 transform.position, cible.transform.position, vitesse * Time.deltaTime);
             if (Vector2.Distance(transform.position, cible.transform.position) <= distanceManger)
