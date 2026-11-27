@@ -28,6 +28,7 @@ public class CompteurUI : MonoBehaviour
 
     private void MettreAJour(int cueillis)
     {
-        texte.text = $"{cueillis}/{manager.Collecte.Objectif}";
+        texte.text = $"{cueillis} / {manager.Collecte.Objectif}";
+        
     }
 }
