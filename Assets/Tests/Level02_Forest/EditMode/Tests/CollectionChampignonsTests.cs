@@ -37,6 +37,11 @@ public class CollectionChampignonsTests
         Assert.AreEqual(5, c.Cueillis);
     }
     [Test]
+    public void ObjectifZero_Refuse()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new CollecteChampignons(0));
+    }
+    [Test]
     public void Changement_EnvoieLeNouveauCompte()
     {
         var c = new CollecteChampignons(5);
