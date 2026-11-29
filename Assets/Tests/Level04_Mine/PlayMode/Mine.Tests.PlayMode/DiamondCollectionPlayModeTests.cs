@@ -38,4 +38,45 @@ public class DiamondCollectionPlayModeTests
     }
 
 
+    [UnityTest]
+    public IEnumerator CompteurEtDiamantsPresentsDansLaMine()
+    {
+        // Arrange
+        const string scenePath = "Assets/Scenes/Level04_Mine.unity";
+
+        // Act : charger la scène
+        AsyncOperation chargement =
+            SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Single);
+
+        while (!chargement.isDone)
+        {
+            yield return null;
+        }
+
+        // Attendre une frame pour initialiser les objets
+        yield return null;
+
+        // Assert : vérifier le compteur de diamants
+        DiamondCounter compteur =
+            Object.FindFirstObjectByType<DiamondCounter>();
+
+        Assert.IsNotNull(
+            compteur,
+            "Le compteur de diamants est absent de la mine."
+        );
+
+        // Vérifier qu'il existe au moins un diamant à collecter
+        DiamondCollectible[] diamants =
+            Object.FindObjectsByType<DiamondCollectible>(
+                FindObjectsSortMode.None
+            );
+
+        Assert.IsTrue(
+            diamants.Length > 0,
+            "Aucun diamant à collecter dans la mine."
+        );
+    }
+
+
+
 }
