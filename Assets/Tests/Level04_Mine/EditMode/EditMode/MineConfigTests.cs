@@ -1,0 +1,46 @@
+
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using System;
+
+public class MineConfigTests
+{
+    [Test]
+    public void TestConfigurationSceneMine()
+    {
+        // Arrange
+        const string scenePath = "Assets/Scenes/Level04_Mine.unity";
+
+        // Act
+        SceneAsset sceneAsset =
+            AssetDatabase.LoadAssetAtPath<SceneAsset>(scenePath);
+
+        // Assert : la scène existe
+        Assert.IsNotNull(sceneAsset, "La scène de la mine est introuvable.");
+
+        var scene = EditorSceneManager.OpenScene(scenePath);
+        Assert.IsTrue(scene.isLoaded, "La scène ne se charge pas.");
+
+        var objects = scene.GetRootGameObjects();
+
+        // Vérifier le joueur
+        GameObject player =
+            Array.Find(objects, obj => obj.name == "Player");
+
+        Assert.IsNotNull(player, "Le joueur est absent.");
+
+        // Vérifier les objets à collecter
+        GameObject collectibles =
+            Array.Find(objects, obj => obj.name == "Collectibles");
+
+        Assert.IsNotNull(collectibles, "Les collectibles sont absents.");
+
+        // Vérifier les gestionnaires du jeu
+        GameObject managers =
+            Array.Find(objects, obj => obj.name == "GameManagers");
+
+        Assert.IsNotNull(managers, "Les gestionnaires sont absents.");
+    }
+}
