@@ -42,10 +42,14 @@ public class PresentPlayModeTests
         var present = GameObject.Find(presentName);
         Assert.IsNotNull(present, $"Aucun GameObject actif n'a été trouvé avec le nom {presentName}");
         Assert.AreEqual(scene, present.scene, $"Le cadeau trouvé ne vient pas de la scène {scenePath}");
+
+        ParticleSystem sparkles = present.transform.Find("Sparkles").GetComponent<ParticleSystem>();
+        Assert.IsNotNull(sparkles, $"Les étincelles de {presentName} sont introuvables.");
+        Assert.IsFalse(sparkles.isPlaying, "Les étincelles ne doivent pas jouer avant le contact.");
         Animator animator = present.GetComponent<Animator>();
         Assert.IsNotNull(animator, $"Il manque l'Animator pour {presentName}.");
 
-        //Le joueur est placé sur le cadeau
+        //Act -> Le joueur est placé sur le cadeau
         pb.position = present.transform.position;
         yield return new WaitForFixedUpdate();
 
@@ -54,13 +58,18 @@ public class PresentPlayModeTests
         Assert.AreEqual(1, counterScript.Count, $"Le compteur devait passer à 1 en moins de {timeout} secondes.");
 
         //Assert 2 -> l'animation d'ouverture joue
-        yield return WaitConditionUntilTrue(() => counterScript.Count == 1, timeout);
+        yield return WaitConditionUntilTrue(
+            () => animator.GetCurrentAnimatorStateInfo(0).IsName(openState), timeout);
         Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName(openState),
             $"Lorsque ouvert, le cadeau doit jouer l'animation {openState}.");
 
-        //Assert 3 -> un cadeau ne compte pas 2 fois
-        yield return WaitConditionUntilTrue(
-            () => animator.GetCurrentAnimatorStateInfo(0).IsName(openState), timeout);
+        //Assert 3 -> Les étincelles jouent
+        yield return WaitConditionUntilTrue(() => sparkles != null && sparkles.isPlaying, timeout);
+        Assert.IsTrue(sparkles != null && sparkles.isPlaying,
+            "Il faut que les étincelles jouent quand le player touche le cadeau.");
+
+        //Assert 4 -> un cadeau ne compte pas 2 fois
+        for(int i = 0; i < 10; i++) { yield return new WaitForFixedUpdate();  }
         Assert.AreEqual(1, counterScript.Count, "Le cadeau ne doit compter qu'une seule fois.");
     }
 
