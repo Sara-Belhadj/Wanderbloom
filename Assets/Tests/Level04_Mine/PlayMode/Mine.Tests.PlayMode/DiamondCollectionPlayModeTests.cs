@@ -79,4 +79,71 @@ public class DiamondCollectionPlayModeTests
 
 
 
+    [UnityTest]
+    public IEnumerator CollecterDiamantAugmenteCompteur()
+    {
+        // Arrange : charger la scène de la mine
+        const string scenePath = "Assets/Scenes/Level04_Mine.unity";
+
+        AsyncOperation chargement =
+            SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Single);
+
+        while (!chargement.isDone)
+        {
+            yield return null;
+        }
+
+        DiamondCounter compteur =
+            Object.FindFirstObjectByType<DiamondCounter>();
+
+        Assert.IsNotNull(compteur, "Compteur introuvable.");
+
+        int compteurInitial = compteur.diamondsCollected;
+
+        // Créer un joueur temporaire pour tester la collision
+        Vector3 positionTest = new Vector3(1000f, 1000f, 0f);
+
+        GameObject joueur = new GameObject("JoueurTest");
+        joueur.tag = "Player";
+        joueur.transform.position = positionTest;
+
+        Rigidbody2D rb = joueur.AddComponent<Rigidbody2D>();
+        rb.gravityScale = 0f;
+        rb.freezeRotation = true;
+
+        joueur.AddComponent<CircleCollider2D>();
+
+        // Créer un diamant temporaire
+        GameObject diamant = new GameObject("DiamantTest");
+        diamant.transform.position = positionTest;
+
+        CircleCollider2D collider =
+            diamant.AddComponent<CircleCollider2D>();
+
+        collider.isTrigger = true;
+
+        diamant.AddComponent<DiamondCollectible>();
+
+        // Act : laisser Unity traiter la collision
+        yield return new WaitForFixedUpdate();
+        yield return null;
+
+        // Assert : vérifier la collecte
+        Assert.AreEqual(
+            compteurInitial + 1,
+            compteur.diamondsCollected,
+            "Le compteur doit augmenter de 1."
+        );
+
+        Assert.IsTrue(
+            diamant == null,
+            "Le diamant doit disparaître après sa collecte."
+        );
+
+        // Nettoyer le joueur temporaire
+        Object.Destroy(joueur);
+    }
+
+
+
 }
