@@ -15,6 +15,13 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        if(moveActionRef == null)
+        {
+            Debug.LogError($"{name} : le champ Move Action Reference n'est pas assigné dans l'Inspector.", this);
+            enabled = false;
+            return;
+        }
         moveAction = moveActionRef.action;
     }
 
