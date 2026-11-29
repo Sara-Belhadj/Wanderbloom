@@ -42,5 +42,19 @@ public class MineConfigTests
             Array.Find(objects, obj => obj.name == "GameManagers");
 
         Assert.IsNotNull(managers, "Les gestionnaires sont absents.");
+
+
+        // Vérifier que le gestionnaire contient
+        // le composant responsable des diamants
+        DiamondCounter compteur =
+            managers.GetComponentInChildren<DiamondCounter>(true);
+
+        Assert.IsNotNull(
+            compteur,
+            "Le composant DiamondCounter est absent des gestionnaires."
+        );
+
     }
+
+
 }
