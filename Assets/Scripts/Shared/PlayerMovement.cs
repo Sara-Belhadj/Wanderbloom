@@ -35,7 +35,7 @@ public class PlayerMovement : MonoBehaviour
     //Lire la direction de l'appui
     private void Update()
     {
-        ReadModeInput();
+        ReadMoveInput();
     }
 
     //FixedUpdate donne la vitesse au Rigidbody rb
@@ -61,7 +61,7 @@ public class PlayerMovement : MonoBehaviour
         UpdateIceState(collision, false);
     }
 
-    private void ReadModeInput()
+    private void ReadMoveInput()
     {
         moveInput = moveAction.ReadValue<Vector2>();
     }
