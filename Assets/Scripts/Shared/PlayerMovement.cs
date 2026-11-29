@@ -50,7 +50,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void UpdateIceState(Collider2D collision, bool entering)
     {
-        if (collision.CompareTag("Ice"))
+        if (collision.CompareTag(iceTag))
         {
             onIce = entering;
         }
