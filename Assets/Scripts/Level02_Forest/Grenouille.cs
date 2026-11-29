@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class Grenouille : MonoBehaviour
 {
+
+    private const float SeuilOrientation = 0.01f;
+    private static readonly int ParamEnSaut = Animator.StringToHash("EnSaut");
     [SerializeField] private float vitesse = 2f;
     [SerializeField] private float dureeSaut = 0.4f;
     [SerializeField] private float dureePause = 0.8f;
@@ -48,7 +51,7 @@ public class Grenouille : MonoBehaviour
     private void Orienter()
     {
         float dx = cible.transform.position.x - transform.position.x;
-        if (rendu != null && Mathf.Abs(dx) < 0.01f) rendu.flipX = dx > 0f;
+        if (rendu != null && Mathf.Abs(dx) < SeuilOrientation) rendu.flipX = dx > 0f;
     }
 
     private void DeplacerVersCible()
@@ -99,6 +102,6 @@ public class Grenouille : MonoBehaviour
     private void DefinirSaut(bool valeur)
     {
         enSaut = valeur;
-        if (animator != null) animator.SetBool("EnSaut", valeur);
+        if (animator != null) animator.SetBool(ParamEnSaut, valeur);
     }
 }
