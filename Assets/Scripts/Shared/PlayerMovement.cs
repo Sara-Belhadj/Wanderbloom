@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     private InputAction moveAction;
     private Vector2 moveInput;
     [SerializeField] private float iceControl = 6f;
+    private const string iceTag = "Ice";
     private bool onIce;
 
     private void Awake()
@@ -34,27 +35,40 @@ public class PlayerMovement : MonoBehaviour
     //Lire la direction de l'appui
     private void Update()
     {
-        moveInput = moveAction.ReadValue<Vector2>();
+        ReadModeInput();
     }
 
     //FixedUpdate donne la vitesse au Rigidbody rb
     private void FixedUpdate()
     {
-        rb.linearVelocity = ReglementsGlace.NextVelocity(
-            rb.linearVelocity, moveInput, moveSpeed, onIce, iceControl, Time.fixedDeltaTime);
+        ApplyMovement();
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Ice"))
-        {
-            onIce = true;
-        }
+        UpdateIceState(collision, true);
     }
-    private void OnTriggerExit2D(Collider2D collision)
+
+    private void UpdateIceState(Collider2D collision, bool entering)
     {
         if (collision.CompareTag("Ice"))
         {
-            onIce = false;
+            onIce = entering;
         }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        UpdateIceState(collision, false);
+    }
+
+    private void ReadModeInput()
+    {
+        moveInput = moveAction.ReadValue<Vector2>();
+    }
+
+    private void ApplyMovement()
+    {
+        rb.linearVelocity = ReglementsGlace.NextVelocity(
+            rb.linearVelocity, moveInput, moveSpeed, onIce, iceControl, Time.fixedDeltaTime);
     }
 }
