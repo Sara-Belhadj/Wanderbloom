@@ -31,34 +31,58 @@ public class Grenouille : MonoBehaviour
             return;
         }
 
-        if (enSaut)
-        {
-            float dx = cible.transform.position.x - transform.position.x;
-            if (rendu != null && Mathf.Abs(dx) > 0.01f) rendu.flipX = dx > 0f;
-            transform.position = Vector2.MoveTowards(
-                transform.position, cible.transform.position, vitesse * Time.deltaTime);
-            if (Vector2.Distance(transform.position, cible.transform.position) <= distanceManger)
-            {
-                Destroy(cible.gameObject);
-                cible = null;
-                DefinirSaut(false);
-                minuteur = dureePause;
-                return;
-            }
-            if (minuteur < 0f)
-            {
-                DefinirSaut(true);
-                minuteur = dureeSaut;
-            }
-
-        }
-        else if(minuteur <= 0f)
-        {
-            DefinirSaut(true);
-            minuteur = dureeSaut;
-        }
+        if (enSaut) Sauter();
+        else if (minuteur <= 0f) CommencerSaut();
 
     }
+
+    private void Sauter()
+    {
+        Orienter();
+        DeplacerVersCible();
+
+        if (EstAssezProche()) MangerCible();
+        else if (minuteur <= 0f) CommencerPause();
+    }
+       
+    private void Orienter()
+    {
+        float dx = cible.transform.position.x - transform.position.x;
+        if (rendu != null && Mathf.Abs(dx) < 0.01f) rendu.flipX = dx > 0f;
+    }
+
+    private void DeplacerVersCible()
+    {
+        transform.position = Vector2.MoveTowards(
+            transform.position, cible.transform.position, vitesse * Time.deltaTime);
+    }
+
+    private bool EstAssezProche()
+    {
+        return Vector2.Distance(transform.position, cible.transform.position) <= distanceManger;
+    }
+
+    private void MangerCible()
+    {
+        Destroy(cible.gameObject);
+        cible = null;
+        CommencerPause();
+    }
+
+    private void CommencerSaut()
+    {
+        DefinirSaut(true);
+        minuteur = dureeSaut;
+    }
+
+    private void CommencerPause()
+    {
+
+        DefinirSaut(false);
+        minuteur = dureePause;
+
+    }
+           
         private void ChoisirCible()
     {
         Champignon[] champignons = FindObjectsByType<Champignon>(FindObjectsSortMode.None);
