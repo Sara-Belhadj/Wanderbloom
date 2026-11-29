@@ -50,30 +50,30 @@ public class PresentPlayModeTests
         yield return new WaitForFixedUpdate();
 
         //Assert 1 -> Le compteur passe à 1 
-        float timeWaited = 0f;
-        while(counterScript.Count == 0 && timeWaited < timeout)
-        {
-            timeWaited += Time.deltaTime;
-            yield return null;
-        }
+        yield return WaitConditionUntilTrue(() => counterScript.Count == 1, timeout);
         Assert.AreEqual(1, counterScript.Count, $"Le compteur devait passer à 1 en moins de {timeout} secondes.");
 
         //Assert 2 -> l'animation d'ouverture joue
-        timeWaited = 0f;
-        while (!animator.GetCurrentAnimatorStateInfo(0).IsName(openState) && timeWaited < timeout)
-        {
-            timeWaited += Time.deltaTime;
-            yield return null;
-        }
+        yield return WaitConditionUntilTrue(() => counterScript.Count == 1, timeout);
         Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName(openState),
             $"Lorsque ouvert, le cadeau doit jouer l'animation {openState}.");
 
         //Assert 3 -> un cadeau ne compte pas 2 fois
-        for(int i = 0; i < 10; i++)
-        {
-            yield return new WaitForFixedUpdate();
-        }
+        yield return WaitConditionUntilTrue(
+            () => animator.GetCurrentAnimatorStateInfo(0).IsName(openState), timeout);
         Assert.AreEqual(1, counterScript.Count, "Le cadeau ne doit compter qu'une seule fois.");
+    }
+
+
+    //Passe une condition en paramètre, attend que la méthode soit fini puis continue
+    private IEnumerator WaitConditionUntilTrue(System.Func<bool> condition, float timeout)
+    {
+        float elapsed = 0f;
+        while (!condition() && elapsed < timeout)
+        {
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
     }
 
 }
