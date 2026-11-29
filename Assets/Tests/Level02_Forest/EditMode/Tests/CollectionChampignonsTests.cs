@@ -23,8 +23,12 @@ public class CollectionChampignonsTests
     public void CinqCueillette_NiveauReussi()
     {
         var c = new CollecteChampignons(5);
-        for (int i = 0; i < 5; i++) c.Cueillir();
-        Assert.IsTrue(c.NiveauReussi);
+        for (int i = 0; i < 4; i++) 
+        Assert.IsTrue(c.Cueillir(), $"La cueillette {i+1} devrait être acceptée");
+        Assert.IsFalse(c.NiveauReussi, "Le niveau ne doit pas être réussi à 4 champignons");
+        Assert.IsTrue(c.Cueillir(), "La 5 e cueillette devrait être acceptée");
+        Assert.AreEqual(5, c.Cueillis);
+        Assert.IsTrue(c.NiveauReussi, "Le niveau doit être réussi à 5 champignons");
 
     }
     [Test]
