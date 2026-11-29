@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 4f;
     private Rigidbody2D rb;
+    [SerializeField] private InputActionReference moveActionRef;
     private InputAction moveAction;
     private Vector2 moveInput;
     [SerializeField] private float iceControl = 6f;
@@ -14,7 +15,13 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        moveAction = InputSystem.actions.FindAction("Player/Move");
+        moveAction = moveActionRef.action;
+    }
+
+    //Évite une erreur si moveAction est vide et garantit que l'action est active quand le joueur l'est
+    private void OnEnable()
+    {
+        moveAction?.Enable();
     }
 
     //Lire la direction de l'appui
