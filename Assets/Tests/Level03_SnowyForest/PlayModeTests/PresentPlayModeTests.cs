@@ -49,6 +49,9 @@ public class PresentPlayModeTests
         Animator animator = present.GetComponent<Animator>();
         Assert.IsNotNull(animator, $"Il manque l'Animator pour {presentName}.");
 
+        SpriteRenderer presenteSprite = present.GetComponent<SpriteRenderer>();
+        Assert.IsTrue(presenteSprite.enabled, "Il faut que le cadeau soit visible avant le contact.");
+
         //Act -> Le joueur est placé sur le cadeau
         pb.position = present.transform.position;
         yield return new WaitForFixedUpdate();
@@ -67,6 +70,10 @@ public class PresentPlayModeTests
         yield return WaitConditionUntilTrue(() => sparkles != null && sparkles.isPlaying, timeout);
         Assert.IsTrue(sparkles != null && sparkles.isPlaying,
             "Il faut que les étincelles jouent quand le player touche le cadeau.");
+
+        yield return WaitConditionUntilTrue(() => !presenteSprite.enabled, timeout);
+        Assert.IsFalse(presenteSprite.enabled,
+            "Il faut que le cadeau disparaît à la fin de son animation d'ouverture.");
 
         //Assert 4 -> un cadeau ne compte pas 2 fois
         for(int i = 0; i < 10; i++) { yield return new WaitForFixedUpdate();  }
