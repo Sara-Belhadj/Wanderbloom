@@ -73,7 +73,7 @@ public class PresentPlayModeTests
 
         yield return WaitConditionUntilTrue(() => !presenteSprite.enabled, timeout);
         Assert.IsFalse(presenteSprite.enabled,
-            "Il faut que le cadeau disparaît à la fin de son animation d'ouverture.");
+            "Il faut que le cadeau disparaisse à la fin de son animation d'ouverture.");
 
         //Assert 4 -> un cadeau ne compte pas 2 fois
         for(int i = 0; i < 10; i++) { yield return new WaitForFixedUpdate();  }
