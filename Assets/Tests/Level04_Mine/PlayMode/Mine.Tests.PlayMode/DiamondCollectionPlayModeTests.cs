@@ -27,5 +27,15 @@ public class DiamondCollectionPlayModeTests
 
         Assert.IsTrue(scene.isLoaded, "La scène de la mine ne s'est pas chargée.");
         Assert.AreEqual("Level04_Mine", scene.name);
+
+        // Vérifier que le joueur existe après le chargement
+        GameObject player = GameObject.Find("Player");
+
+        Assert.IsNotNull(
+            player,
+            "Le joueur est introuvable dans la scène de la mine."
+        );
     }
+
+
 }
