@@ -4,7 +4,7 @@ public class CollecteChampignons
 {
     public int Cueillis { get; private set; }
     public int Objectif { get; }
-    public bool NiveauReussi => Cueillis > Objectif;
+    public bool NiveauReussi => Cueillis >= 1;
 
     public event Action<int> Changement;
    
