@@ -154,6 +154,18 @@ public class DiamondCollectionPlayModeTests
 
         // Nettoyer le joueur temporaire
         Object.Destroy(joueur);
+
+        // Vérifier que le compteur reste stable après la collecte
+        for (int i = 0; i < 5; i++)
+        {
+            yield return new WaitForFixedUpdate();
+        }
+
+        Assert.AreEqual(
+            compteurInitial + 1,
+            compteur.diamondsCollected,
+            "Un seul diamant ne doit pas augmenter plusieurs fois le compteur."
+        );
     }
 
 
