@@ -24,7 +24,10 @@ public class DiamondCounter : MonoBehaviour
 
     public bool HasEnoughDiamonds()
     {
-        return diamondsCollected >= diamondsRequired;
+        return DiamondRules.HasReachedGoal(
+            diamondsCollected,
+            diamondsRequired
+        );
     }
 
     // Construire le texte de progression
