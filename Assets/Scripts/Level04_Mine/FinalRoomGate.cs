@@ -35,7 +35,7 @@ public class FinalRoomGate : MonoBehaviour
         else
         {
             if (gateText != null)
-                gateText.text = diamondCounter.diamondsCollected + "/10";
+                gateText.text = diamondCounter.diamondsCollected + "/" + diamondCounter.diamondsRequired;
         }
     }
 }
