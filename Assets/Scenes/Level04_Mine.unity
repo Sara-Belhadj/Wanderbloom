@@ -58895,8 +58895,9 @@ MonoBehaviour:
   damageSound: {fileID: 8300000, guid: 4f2d139fcd7d8b9489992175390e3640, type: 3}
   damageSoundVolume: 1
   gameOverPanel: {fileID: 757685868}
-  gameOverSound: {fileID: 0}
-  gameOverSoundVolume: 0.7
+  gameOverSound: {fileID: 8300000, guid: 3ddcf6aca0a23b04d8e3499430995e04, type: 3}
+  backgroundMusic: {fileID: 509313520}
+  gameOverSoundVolume: 0.138
 --- !u!95 &1871346229
 Animator:
   serializedVersion: 7
