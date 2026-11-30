@@ -6,7 +6,12 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
 public class DiamondCollectionPlayModeTests
+
+
 {
+
+    private GameObject joueurTest;
+    private GameObject diamantTest;
     [UnityTest]
     public IEnumerator SceneMineSeChargeCorrectement()
     {
@@ -103,7 +108,8 @@ public class DiamondCollectionPlayModeTests
         // Créer un joueur temporaire pour tester la collision
         Vector3 positionTest = new Vector3(1000f, 1000f, 0f);
 
-        GameObject joueur = new GameObject("JoueurTest");
+        joueurTest = new GameObject("JoueurTest");
+        GameObject joueur = joueurTest;
         joueur.tag = "Player";
         joueur.transform.position = positionTest;
 
@@ -114,7 +120,8 @@ public class DiamondCollectionPlayModeTests
         joueur.AddComponent<CircleCollider2D>();
 
         // Créer un diamant temporaire
-        GameObject diamant = new GameObject("DiamantTest");
+        diamantTest = new GameObject("DiamantTest");
+        GameObject diamant = diamantTest;
         diamant.transform.position = positionTest;
 
         CircleCollider2D collider =
@@ -152,8 +159,6 @@ public class DiamondCollectionPlayModeTests
             "Le diamant doit disparaître après sa collecte."
         );
 
-        // Nettoyer le joueur temporaire
-        Object.Destroy(joueur);
 
         // Vérifier que le compteur reste stable après la collecte
         for (int i = 0; i < 5; i++)
@@ -169,5 +174,28 @@ public class DiamondCollectionPlayModeTests
     }
 
 
+    [UnityTearDown]
+    public IEnumerator NettoyerObjetsTemporaires()
+    {
+        // Supprimer le joueur créé pour le test
+        if (joueurTest != null)
+        {
+            Object.Destroy(joueurTest);
+        }
+
+        // Supprimer le diamant s'il existe encore
+        if (diamantTest != null)
+        {
+            Object.Destroy(diamantTest);
+        }
+
+        // Attendre que Unity termine les destructions
+        yield return null;
+
+        joueurTest = null;
+        diamantTest = null;
+    }
+
 
 }
+
