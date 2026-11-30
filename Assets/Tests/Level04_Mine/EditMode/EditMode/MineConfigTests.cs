@@ -54,6 +54,13 @@ public class MineConfigTests
             "Le composant DiamondCounter est absent des gestionnaires."
         );
 
+        // Vérifier que l'objectif est configuré à 15 diamants
+        Assert.AreEqual(
+            15,
+            compteur.diamondsRequired,
+            "L'objectif de collecte doit être de 15 diamants."
+        );
+
     }
 
 
