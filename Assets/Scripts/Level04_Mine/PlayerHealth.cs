@@ -135,8 +135,9 @@ public class PlayerHealth : MonoBehaviour
 
     public void RestartGame()
     {
-        Time.timeScale = 1f;
+        Debug.Log("RESTART : bouton cliqué !");
 
+        Time.timeScale = 1f;
         SceneManager.LoadScene("Level01_Village");
     }
 
