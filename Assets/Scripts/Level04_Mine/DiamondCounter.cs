@@ -26,11 +26,20 @@ public class DiamondCounter : MonoBehaviour
         return diamondsCollected >= diamondsRequired;
     }
 
+    // Construire le texte de progression
+    private string GetProgressText()
+    {
+        return $"{diamondsCollected}/{diamondsRequired}";
+    }
+
+    // Mettre à jour l'affichage du compteur
     private void UpdateDisplay()
     {
-        if (diamondText != null)
+        if (diamondText == null)
         {
-            diamondText.text = diamondsCollected + "/" + diamondsRequired;
+            return;
         }
+
+        diamondText.text = GetProgressText();
     }
 }
