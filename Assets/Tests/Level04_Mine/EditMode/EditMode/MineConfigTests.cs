@@ -61,6 +61,14 @@ public class MineConfigTests
             "L'objectif de collecte doit être de 15 diamants."
         );
 
+
+        // Vérifier que le compteur est relié au texte UI
+        Assert.IsNotNull(
+            compteur.diamondText,
+            "Le texte UI du compteur de diamants n'est pas assigné."
+        );
+
+
     }
 
 
