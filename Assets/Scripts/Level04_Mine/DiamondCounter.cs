@@ -8,7 +8,8 @@ public class DiamondCounter : MonoBehaviour
     public int diamondsRequired = 10;
     public TextMeshProUGUI diamondText;
 
-    void Start()
+    // Actualiser l'affichage à chaque activation du compteur
+    private void OnEnable()
     {
         UpdateDisplay();
     }
