@@ -124,9 +124,21 @@ public class DiamondCollectionPlayModeTests
 
         diamant.AddComponent<DiamondCollectible>();
 
-        // Act : laisser Unity traiter la collision
-        yield return new WaitForFixedUpdate();
+        // Act : attendre que le diamant soit collecté
+        // avec un délai maximal de 2 secondes
+        float tempsEcoule = 0f;
+        float delaiMaximum = 2f;
+
+        while (compteur.diamondsCollected == compteurInitial &&
+               tempsEcoule < delaiMaximum)
+        {
+            yield return new WaitForFixedUpdate();
+            tempsEcoule += Time.fixedDeltaTime;
+        }
+
+        // Laisser Unity terminer la destruction du diamant
         yield return null;
+
 
         // Assert : vérifier la collecte
         Assert.AreEqual(
