@@ -1,59 +1,57 @@
 # 🌿 Wanderbloom
 
-**Un jeu d'aventure RPG en 2D, développé avec Unity et C#.**
+**A 2D adventure RPG developed with Unity and C#.**
 
-Wanderbloom est un jeu d'aventure en pixel art dans lequel le joueur explore un monde composé de quatre environnements uniques. À travers différentes missions, il doit collecter des ressources, surmonter des obstacles, éviter les ennemis et progresser jusqu'à la destination finale.
+Wanderbloom is a pixel art adventure game where players explore four distinct environments. Along the way, they complete missions, gather resources, overcome obstacles, and avoid enemies to reach their final destination.
 
-Le projet est développé en équipe dans le cadre du cours **420-250 — Collaboration**, au Cégep Ahuntsic.
+Our team developed this project for **420-250 — Collaboration** at Cégep Ahuntsic.
 
-## 🎮 Présentation du jeu
+## 🎮 Game Overview
 
-Wanderbloom propose une aventure en vue de dessus (*top-down*) combinant exploration, collecte et progression.
+Wanderbloom is a top-down adventure that combines exploration, resource gathering, and mission-based progression. Each of its four levels has its own environment and challenges.
 
-Le joueur traverse quatre niveaux, chacun possédant son propre environnement et ses défis.
+### 🗺️ The Four Levels
 
-### 🗺️ Les quatre niveaux
-
-| Niveau | Environnement | Description |
+| Level | Environment | Description |
 |---|---|---|
-| 01 | 🏡 Village | Découverte du monde et premières missions |
-| 02 | 🌲 Forêt | Exploration, collecte de ressources et rencontres avec les ennemis |
-| 03 | ❄️ Forêt enneigée | Progression dans un environnement hivernal |
-| 04 | 💎 Mine abandonnée | Exploration des salles, collecte de diamants et affrontement des chauves-souris |
+| 01 | 🏡 Village | Discover the world and complete your first missions |
+| 02 | 🌲 Forest | Explore, gather resources, and encounter enemies |
+| 03 | ❄️ Snowy Forest | Make your way through a winter landscape |
+| 04 | 💎 Abandoned Mine | Explore the mine’s rooms, collect diamonds, and face bats |
 
-## ✨ Fonctionnalités
+## ✨ Features
 
-- **Exploration 2D :** déplacement du personnage dans différents environnements en pixel art.
-- **Collecte de ressources :** récupération d'objets nécessaires à la progression.
-- **Ennemis :** présence de créatures animées avec différents comportements.
-- **Animations :** animations du personnage et des éléments interactifs.
-- **Interface utilisateur :** affichage d'informations comme les points de vie et les objets collectés.
-- **Effets visuels et sonores :** animations, effets de particules, musique et sons d'interaction.
+- **2D exploration** — Move through different pixel art environments.
+- **Resource gathering** — Collect the items you need to progress.
+- **Enemies** — Encounter animated creatures with different behaviors.
+- **Animations** — See the player character and interactive objects come to life.
+- **User interface** — Track health and collected items.
+- **Visual and audio effects** — Animations, particle effects, music, and interaction sounds.
 
-*Certaines fonctionnalités décrites sont développées sur des branches de travail et peuvent ne pas encore être intégrées à la branche principale.*
+*Some features are still in development on separate branches and may be available only on those branches.*
 
-## 🕹️ Contrôles
+## 🕹️ Controls
 
-| Touche | Action |
+| Key | Action |
 |---|---|
-| W | Se déplacer vers le haut |
-| A | Se déplacer vers la gauche |
-| S | Se déplacer vers le bas |
-| D | Se déplacer vers la droite |
+| W | Move up |
+| A | Move left |
+| S | Move down |
+| D | Move right |
 
-Les contrôles et interactions supplémentaires peuvent varier selon le niveau.
+Additional controls and interactions may vary by level.
 
-## 🛠️ Technologies utilisées
+## 🛠️ Technologies Used
 
-- **Unity 6** — Moteur de jeu
-- **C#** — Programmation des mécaniques et interactions
-- **Unity Tilemap** — Construction des environnements 2D
-- **Unity Animator** — Gestion des animations
-- **Unity Input System** — Gestion des contrôles du joueur
-- **Git** — Gestion des versions
-- **GitHub** — Collaboration et suivi des tâches
+- **Unity 6** — Game engine
+- **C#** — Game mechanics and interactions
+- **Unity Tilemap** — 2D environment design
+- **Unity Animator** — Character and object animations
+- **Unity Input System** — Player controls
+- **Git** — Version control
+- **GitHub** — Collaboration and task tracking
 
-## 📁 Structure du projet
+## 📁 Project Structure
 
 ```text
 420-250-Wanderbloom/
@@ -69,68 +67,68 @@ Les contrôles et interactions supplémentaires peuvent varier selon le niveau.
 │   └── UI/
 ├── Packages/
 ├── ProjectSettings/
-└── README.md
+├── README.md
 └── TP02_WanderBloom.docx
 ```
 
-Les ressources, scripts et scènes sont organisés par catégorie afin de faciliter le développement et la maintenance du projet.
+Assets, scripts, and scenes are organized by category to make the project easier to develop and maintain.
 
-## 🚀 Installation et lancement
+## 🚀 Setup and Launch
 
-### Prérequis
+### Requirements
 
 - Unity Hub
-- Une version compatible d'Unity 6
+- A compatible version of Unity 6
 - Git
 
 ### Installation
 
-**1. Cloner le dépôt**
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/hindmn/420-250-Wanderbloom.git
 ```
 
-**2. Ouvrir le projet**
+**2. Open the project**
 
-- Lancer Unity Hub.
-- Cliquer sur **Add project from disk**.
-- Sélectionner le dossier `420-250-Wanderbloom`.
-- Ouvrir le projet avec la version Unity appropriée.
+- Launch Unity Hub.
+- Click **Add project from disk**.
+- Select the `420-250-Wanderbloom` folder.
+- Open the project with the appropriate Unity version.
 
-**3. Lancer le jeu**
+**3. Run the game**
 
-- Dans Unity, ouvrir une scène située dans `Assets/Scenes/`.
-- Cliquer sur **Play** pour démarrer la simulation.
+- In Unity, open a scene from `Assets/Scenes/`.
+- Click **Play** to start the game.
 
-> Pour consulter des fonctionnalités encore en développement, sélectionner la branche correspondante avant d'ouvrir le projet.
+> To try a feature that is still in development, switch to its branch before opening the project.
 
-## 👥 Équipe de développement
+## 👥 Development Team
 
-| Membre | GitHub |
+| Team Member | GitHub |
 |---|---|
 | Sara Belhadj | [@Sara-Belhadj](https://github.com/Sara-Belhadj) |
 | Hind Manouzi | [@hindmn](https://github.com/hindmn) |
 | Arielle Talabert | [@TArielle07](https://github.com/TArielle07) |
 | Gaelle Espérance Baman Lissom | [@Gaeeelle](https://github.com/Gaeeelle) |
 
-## 🤝 Organisation et collaboration
+## 🤝 Project Workflow
 
-Le développement du jeu est organisé à l'aide de Git et GitHub.
+The team uses Git and GitHub to organize development.
 
-- **Branches :** développement des fonctionnalités et des niveaux.
-- **Issues :** suivi des tâches, des besoins fonctionnels et des améliorations.
-- **Commits :** historique des modifications réalisées.
-- **Pull Requests :** intégration et révision des contributions.
+- **Branches** — Develop features and levels.
+- **Issues** — Track tasks, functional requirements, and improvements.
+- **Commits** — Record changes to the project.
+- **Pull requests** — Review and merge contributions.
 
-Les modifications sont développées et vérifiées avant leur intégration dans la branche principale.
+The team develops and checks changes before merging them into the main branch.
 
-## 🎨 Ressources graphiques
+## 🎨 Art Assets
 
-Le jeu utilise des ressources pixel art, notamment des éléments issus des packs **Sprout Lands** et **Sorry Pack**.
+The game uses pixel art assets from packs including **Sprout Lands** and **Sorry Pack**.
 
-Les crédits et conditions de licence des ressources externes doivent être conservés et respectés.
+Retain the original credits and follow the license terms for all third-party assets.
 
 ---
 
-*Wanderbloom — Un projet collaboratif de développement de jeu vidéo en 2D.* 🌿
+*Wanderbloom — A collaborative 2D game development project.* 🌿
